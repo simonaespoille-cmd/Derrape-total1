@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120a2e">
+<title>Derrape Total 3D</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<!-- iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-trophy" viewBox="0 0 64 64"><path d="M18 8h28v6h10c0 12-6 19-14 20-2 5-5 8-8 9v7h9v6H21v-6h9v-7c-3-1-6-4-8-9C14 33 8 26 8 14h10zM14 18c1 6 4 9 6 10-1-3-2-6-2-10zm36 0h-4c0 4-1 7-2 10 2-1 5-4 6-10z" fill="currentColor"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 64 64"><path d="M12 6h5v52h-5z" fill="currentColor"/><path d="M19 8h36v26H19z" fill="currentColor" opacity=".35"/><path d="M19 8h9v6.5h-9zm18 0h9v6.5h-9zM28 14.5h9V21h-9zm18 0h9V21h-9zM19 21h9v6.5h-9zm18 0h9v6.5h-9zM28 27.5h9V34h-9zm18 0h9V34h-9z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 64 64"><path d="M26 4h12v6H26z" fill="currentColor"/><circle cx="32" cy="36" r="22" fill="none" stroke="currentColor" stroke-width="6"/><path d="M32 36V22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M32 36l9 6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M48 12l5 5" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 64 64"><path d="M18 18h28c8 0 12 6 13 14l2 14c1 6-6 9-10 4l-6-7H19l-6 7c-4 5-11 2-10-4l2-14c1-8 5-14 13-14z" fill="currentColor"/><path d="M17 27v10M12 32h10" stroke="#1b1140" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="28" r="3" fill="#1b1140"/><circle cx="50" cy="34" r="3" fill="#1b1140"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 64 64"><path d="M8 24h12l14-12v40L20 40H8z" fill="currentColor"/><path d="M42 22c4 3 4 17 0 20M48 16c8 6 8 26 0 32" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 64 64"><path d="M8 24h12l14-12v40L20 40H8z" fill="currentColor"/><path d="M42 24l16 16M58 24L42 40" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 64 64"><path d="M18 10l36 22-36 22z" fill="currentColor"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 64 64"><path d="M50 30a18 18 0 1 1-6-13" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M38 6l16 4-6 15z" fill="currentColor"/></symbol>
+    <symbol id="i-home" viewBox="0 0 64 64"><path d="M32 8l26 22h-7v24H38V40H26v14H13V30H6z" fill="currentColor"/></symbol>
+    <symbol id="i-back" viewBox="0 0 64 64"><path d="M40 10L18 32l22 22" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 64 64"><path d="M24 10l22 22-22 22" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gas" viewBox="0 0 64 64"><path d="M32 6l20 22H40v12H24V28H12z" fill="currentColor"/><path d="M22 46h20v6H22zM24 56h16v4H24z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-brake" viewBox="0 0 64 64"><path d="M32 58L12 36h12V24h16v12h12z" fill="currentColor"/><path d="M22 12h20v6H22zM24 4h16v4H24z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-hop" viewBox="0 0 64 64"><path d="M8 44c10 0 14-26 24-26s14 26 24 26" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M10 54h44" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M32 4l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="currentColor"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="12" rx="3" fill="currentColor"/><rect x="12" y="36" width="40" height="22" rx="3" fill="currentColor" opacity=".8"/><rect x="28" y="24" width="8" height="34" fill="#1b1140" opacity=".45"/><path d="M32 24c-6-12-18-12-16-4 1 4 10 4 16 4zm0 0c6-12 18-12 16-4-1 4-10 4-16 4z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 64 64"><rect x="14" y="10" width="13" height="44" rx="4" fill="currentColor"/><rect x="37" y="10" width="13" height="44" rx="4" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div id="app"></div>
+
+<!-- ================= HUD ================= -->
+<div id="hud">
+  <div id="hud-item"><div class="ring"></div><canvas width="192" height="192"></canvas><div id="hud-itemn"></div></div>
+  <div id="hud-lapbox"><div class="lapl"><small>VUELTA</small><b id="hud-lap"></b></div><div id="hud-time"></div><div id="hud-split"></div></div>
+  <div id="hud-list"></div>
+  <div id="hud-mapwrap"><canvas id="hud-map" width="320" height="320"></canvas></div>
+  <div id="hud-speedo"><canvas width="300" height="200"></canvas><div id="hud-speed"></div></div>
+  <div id="hud-pos"><span class="n"></span><span class="suf">º</span></div>
+  <div id="hud-msg"></div>
+  <div id="hud-count"></div>
+  <div id="hud-wrong"><svg viewBox="0 0 64 64"><path d="M44 50V26a12 12 0 0 0-24 0v10" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M8 32l12 14 12-14z" fill="currentColor"/></svg><span>¡SENTIDO CONTRARIO!</span></div>
+  <div id="hud-flash"></div>
+</div>
+
+<div id="loading"><div class="ld-logo">DERRAPE<span>TOTAL</span></div><div class="ld-bar"><i></i></div><div class="ld-t">Calentando motores…</div></div>
+<div id="toast"></div>
+<button id="mute" title="Sonido (M)" aria-label="Sonido"><svg><use href="#i-sound"/></svg></button>
+
+<!-- ================= TÍTULO ================= -->
+<div class="screen hidden" id="scr-title">
+  <div class="rays"></div><div id="title-3d"></div><div class="tvig"></div>
+  <div class="logo-wrap">
+    <svg class="logo" viewBox="0 0 1000 440" role="img" aria-label="Derrape Total">
+      <defs>
+        <linearGradient id="lgTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbd0"/><stop offset=".38" stop-color="#ffe14a"/><stop offset=".55" stop-color="#ffb800"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
+        <linearGradient id="lgBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bdf1ff"/><stop offset=".56" stop-color="#5cc8ff"/><stop offset="1" stop-color="#1f6fe8"/></linearGradient>
+        <linearGradient id="lgShine" x1="0" y1="0" x2="1" y2=".25" gradientUnits="objectBoundingBox">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          <animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;-1.2 0;1.2 0" keyTimes="0;.55;1" dur="3.6s" repeatCount="indefinite"/>
+        </linearGradient>
+        <linearGradient id="lgRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2e63" stop-opacity="0"/><stop offset=".2" stop-color="#ff2e63"/><stop offset=".8" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
+        <pattern id="chk" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fff"/><rect width="14" height="14" fill="#111"/><rect x="14" y="14" width="14" height="14" fill="#111"/></pattern>
+        <text id="tTop" x="500" y="205" text-anchor="middle" font-size="200" textLength="920" lengthAdjust="spacingAndGlyphs">DERRAPE</text>
+        <text id="tBot" x="520" y="380" text-anchor="middle" font-size="168" textLength="640" lengthAdjust="spacingAndGlyphs">TOTAL</text>
+        <filter id="fGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <g class="lg-back">
+        <path d="M60 300 C 260 230, 700 420, 960 250 L 975 285 C 700 470, 250 280, 70 345 Z" fill="url(#lgRib)"/>
+        <g transform="translate(180 262) skewX(-14)"><rect width="680" height="56" fill="url(#chk)" opacity=".9"/><rect width="680" height="56" fill="none" stroke="#1a0b2e" stroke-width="8"/></g>
+      </g>
+      <g transform="skewX(-9) translate(40 0)" class="lg-word lg-top">
+        <use href="#tTop" fill="#ff8a00" filter="url(#fGlow)" opacity=".55"/>
+        <use href="#tTop" y="26" fill="#3a0a04" stroke="#3a0a04" stroke-width="30" stroke-linejoin="round"/>
+        <use href="#tTop" y="20" fill="#8a1a08" stroke="#8a1a08" stroke-width="30" stroke-linejoin="round"/>
+        <use href="#tTop" y="13" fill="#c32a0c" stroke="#c32a0c" stroke-width="30" stroke-linejoin="round"/>
+        <use href="#tTop" y="6" fill="#e8402a" stroke="#e8402a" stroke-width="30" stroke-linejoin="round"/>
+        <use href="#tTop" fill="#1a0b2e" stroke="#1a0b2e" stroke-width="28" stroke-linejoin="round"/>
+        <use href="#tTop" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+        <use href="#tTop" fill="url(#lgTop)"/>
+        <use href="#tTop" fill="url(#lgShine)"/>
+      </g>
+      <g transform="skewX(-9) translate(40 0)" class="lg-word lg-bot">
+        <use href="#tBot" fill="#2f9bff" filter="url(#fGlow)" opacity=".5"/>
+        <use href="#tBot" y="24" fill="#061238" stroke="#061238" stroke-width="28" stroke-linejoin="round"/>
+        <use href="#tBot" y="18" fill="#10307a" stroke="#10307a" stroke-width="28" stroke-linejoin="round"/>
+        <use href="#tBot" y="11" fill="#1a4fc0" stroke="#1a4fc0" stroke-width="28" stroke-linejoin="round"/>
+        <use href="#tBot" y="5" fill="#2f6fe0" stroke="#2f6fe0" stroke-width="28" stroke-linejoin="round"/>
+        <use href="#tBot" fill="#1a0b2e" stroke="#1a0b2e" stroke-width="26" stroke-linejoin="round"/>
+        <use href="#tBot" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+        <use href="#tBot" fill="url(#lgBot)"/>
+        <use href="#tBot" fill="url(#lgShine)"/>
+      </g>
+      <g class="sparkles" fill="#fff">
+        <path class="sp s1" d="M0-30L7-7 30 0 7 7 0 30-7 7-30 0-7-7z" transform="translate(905 70)"/>
+        <path class="sp s2" d="M0-22L5-5 22 0 5 5 0 22-5 5-22 0-5-5z" transform="translate(110 245)"/>
+        <path class="sp s3" d="M0-18L4-4 18 0 4 4 0 18-4 4-18 0-4-4z" transform="translate(840 330)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="menu btns" id="title-menu">
+    <button data-mode="gp" class="mbtn primary"><span class="ic"><svg><use href="#i-trophy"/></svg></span><span class="tx"><b>Gran Premio</b><small>4 circuitos · puntos · podio</small></span></button>
+    <button data-mode="race" class="mbtn"><span class="ic"><svg><use href="#i-flag"/></svg></span><span class="tx"><b>Carrera libre</b><small>Elige circuito y compite</small></span></button>
+    <button data-mode="tt" class="mbtn"><span class="ic"><svg><use href="#i-clock"/></svg></span><span class="tx"><b>Contrarreloj</b><small>Bate tu récord</small></span></button>
+    <button data-mode="online" class="mbtn"><span class="ic"><svg><use href="#i-flag"/></svg></span><span class="tx"><b>Online</b><small>Juega con amigos en una sala</small></span></button>
+    <button id="btn-help" class="mbtn small"><span class="ic"><svg><use href="#i-pad"/></svg></span><span class="tx"><b>Cómo jugar</b></span></button>
+  </div>
+  <div class="hints"><span><kbd>↑</kbd><kbd>↓</kbd> Elegir</span><span><kbd>Enter</kbd> Aceptar</span><span><kbd>Esc</kbd> Atrás</span></div>
+</div>
+
+<!-- ================= PILOTO ================= -->
+<div class="screen hidden" id="scr-char">
+  <header class="bar"><button class="iconbtn" id="char-back" aria-label="Atrás"><svg><use href="#i-back"/></svg></button><h2 id="char-title">Elige tu piloto</h2><span class="chip" id="char-mode"></span></header>
+  <div class="charlay">
+    <div id="chars" class="grid"></div>
+    <div class="preview">
+      <div class="stage"><div class="spot"></div><div id="char-3d"></div><div class="plate"><b id="char-name"></b><small id="char-desc"></small></div></div>
+      <div id="charinfo"></div>
+    </div>
+  </div>
+  <footer class="bar bottom">
+    <div id="cc" class="seg"><button data-cc="0">50cc</button><button data-cc="1">100cc</button><button data-cc="2">150cc</button></div>
+    <div class="hints"><span><kbd>←</kbd><kbd>→</kbd> Elegir</span><span><kbd>Enter</kbd> Aceptar</span></div>
+    <button id="char-next" class="mbtn primary go"><span class="tx"><b>¡A correr!</b></span><span class="ic r"><svg><use href="#i-next"/></svg></span></button>
+  </footer>
+</div>
+
+<!-- ================= CIRCUITO ================= -->
+<div class="screen hidden" id="scr-track">
+  <header class="bar"><button class="iconbtn" id="track-back" aria-label="Atrás"><svg><use href="#i-back"/></svg></button><h2>Elige circuito</h2><span class="chip" id="track-mode"></span></header>
+  <div id="tracks" class="grid4"></div>
+  <footer class="bar bottom"><div class="hints"><span><kbd>←</kbd><kbd>→</kbd> Elegir</span><span><kbd>Enter</kbd> Correr</span><span><kbd>Esc</kbd> Atrás</span></div></footer>
+</div>
+
+<!-- ================= RESULTADOS ================= -->
+<div class="screen hidden" id="scr-results"><div id="podium3d"></div><div id="results"></div></div>
+
+<!-- ================= PAUSA ================= -->
+<div class="screen hidden" id="scr-pause">
+  <div class="pausebox">
+    <div class="pz-head"><svg><use href="#i-pause"/></svg><h2>Pausa</h2></div>
+    <div class="pz-info" id="pause-info"></div>
+    <div class="btns">
+      <button id="p-resume" class="mbtn primary"><span class="ic"><svg><use href="#i-play"/></svg></span><span class="tx"><b>Continuar</b></span></button>
+      <button id="p-restart" class="mbtn"><span class="ic"><svg><use href="#i-redo"/></svg></span><span class="tx"><b>Reiniciar carrera</b></span></button>
+      <button id="p-mute" class="mbtn"><span class="ic"><svg><use href="#i-sound"/></svg></span><span class="tx"><b>Sonido: ON</b></span></button>
+      <button id="p-quit" class="mbtn"><span class="ic"><svg><use href="#i-home"/></svg></span><span class="tx"><b>Salir al menú</b></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= AYUDA ================= -->
+<div class="screen hidden" id="scr-help">
+  <header class="bar"><button class="iconbtn" id="help-back" aria-label="Atrás"><svg><use href="#i-back"/></svg></button><h2>Cómo jugar</h2><span></span></header>
+  <div class="help">
+    <section><h3>Controles</h3>
+      <p><kbd>↑</kbd>/<kbd>W</kbd> acelerar · <kbd>↓</kbd>/<kbd>S</kbd> frenar y marcha atrás · <kbd>←</kbd><kbd>→</kbd>/<kbd>A</kbd><kbd>D</kbd> girar</p>
+      <p><kbd>Espacio</kbd>/<kbd>Shift</kbd> saltar y derrapar · <kbd>X</kbd>/<kbd>E</kbd> usar objeto (con <kbd>↓</kbd> lo lanzas hacia atrás)</p>
+      <p><kbd>P</kbd>/<kbd>Esc</kbd> pausa · <kbd>M</kbd> sonido. Mando compatible. En el móvil aparecen botones táctiles.</p></section>
+    <section><h3>Derrape y mini-turbo</h3><p>Mantén el botón de derrape mientras giras. Las chispas cambian de color: <b style="color:#4ab0ff">azul</b> → <b style="color:#ff9a1a">naranja</b> → <b style="color:#d46bff">violeta</b>. Suelta para un impulso cada vez más largo.</p></section>
+    <section><h3>Salida turbo</h3><p>Pulsa acelerar justo cuando aparece el <b>2</b> en la cuenta atrás (ni antes, ni tarde).</p></section>
+    <section><h3>Piruetas</h3><p>Pulsa salto al despegar de una rampa o cresta para hacer una pirueta y ganar un turbo al aterrizar.</p></section>
+    <section class="wide"><h3>Objetos</h3><div id="help-items"></div><p>Cuanto más atrás vayas, mejores objetos te tocan.</p></section>
+  </div>
+  <button class="mbtn primary" id="help-ok"><span class="tx"><b>Entendido</b></span></button>
+</div>
+
+<!-- ================= TÁCTIL ================= -->
+<div id="touch">
+  <div class="tgroup tl"><button class="tb arrow" data-a="left" aria-label="Izquierda"><svg><use href="#i-back"/></svg></button><button class="tb arrow" data-a="right" aria-label="Derecha"><svg><use href="#i-next"/></svg></button></div>
+  <button class="tb big" data-a="up" aria-label="Acelerar"><svg><use href="#i-gas"/></svg><span>ACEL</span></button>
+  <button class="tb mid" data-a="drift" aria-label="Saltar y derrapar"><svg><use href="#i-hop"/></svg><span>DERRAPE</span></button>
+  <button class="tb sm" data-a="item" aria-label="Usar objeto"><svg><use href="#i-gift"/></svg><span>OBJETO</span></button>
+  <button class="tb xs" data-a="down" aria-label="Frenar"><svg><use href="#i-brake"/></svg></button>
+  <button id="tpause" aria-label="Pausa"><svg><use href="#i-pause"/></svg></button>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

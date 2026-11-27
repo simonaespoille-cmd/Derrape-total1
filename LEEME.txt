@@ -1,0 +1,11 @@
+Esta carpeta puede quedar vacía.
+
+Derrape Total 3D no usa archivos de sonido: toda la música y todos los efectos
+(motor, derrape, turbos, objetos, cuenta atrás, menús) se generan por código en el
+navegador con la Web Audio API (archivo src/audio.js).
+
+Tampoco usa imágenes externas: modelos, texturas, cielo, iconos y partículas se
+generan por código (Three.js + canvas). Lo único externo es la tipografía "Russo One"
+de Google Fonts (si no carga, el juego usa una fuente del sistema).
+
+Si algún día quieres añadir sonidos propios, ponlos aquí: se sirven en /audio/...
